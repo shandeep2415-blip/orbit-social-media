@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7fb">
+  <title>Orbit — Find your people</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Orbit home"><span class="brand-mark">o</span><span>orbit<span class="brand-dot">.</span></span></a>
+      <div class="side-label">MENU</div>
+      <nav class="main-nav">
+        <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span> Home</button>
+        <button class="nav-item" data-view="discover"><span class="nav-icon">⌕</span> Discover</button>
+        <button class="nav-item" data-view="profile"><span class="nav-icon">◎</span> My profile</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="mini-note"><div class="sparkle">✦</div><strong>Your corner of the internet.</strong><p>Good people. Fresh ideas. No noise.</p></div>
+        <div class="sidebar-user" id="sidebar-user"></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div><div class="eyebrow">MONDAY, MADE BETTER</div><h1 id="page-title">Your daily orbit<span>.</span></h1></div>
+        <div class="topbar-actions"><div class="search-wrap"><span>⌕</span><input id="search-input" placeholder="Search people..." aria-label="Search people"></div><button class="avatar-button" id="top-avatar" title="My profile">O</button></div>
+      </header>
+
+      <div class="content-grid">
+        <section class="feed-column">
+          <div class="welcome-banner">
+            <div class="banner-copy"><span class="banner-kicker">A LITTLE SPACE TO BE YOU</span><h2>Make room for<br><em>good things.</em></h2><p>Share a thought, find your people, and stay curious.</p><button class="banner-cta" id="start-posting">Create a post <span>↗</span></button></div>
+            <div class="banner-art" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="orb orb-three"></div><span class="art-star star-a">✳</span><span class="art-star star-b">✦</span><span class="art-caption">stay<br>connected</span></div>
+          </div>
+
+          <div class="section-heading"><div><span class="eyebrow">THE COMMUNITY</span><h2 id="feed-heading">Fresh from your orbit</h2></div><button class="text-button" id="refresh-feed">Refresh ↻</button></div>
+
+          <section class="composer card" id="composer">
+            <div class="composer-top"><div class="avatar avatar-current" id="composer-avatar">O</div><textarea id="post-content" rows="2" maxlength="1000" placeholder="What’s on your mind?"></textarea></div>
+            <div class="composer-bottom"><div class="composer-hint"><span class="hint-dot"></span> Share something positive</div><div class="composer-actions"><input id="post-image" type="url" placeholder="Optional image URL"><button class="primary-button" id="publish-post">Publish <span>↗</span></button></div></div>
+          </section>
+
+          <div id="feed" class="feed-list"><div class="loading-state">Getting your orbit ready<span>✦</span></div></div>
+          <div id="empty-state" class="empty-state hidden"><div class="empty-icon">✳</div><h3>It’s quiet out here.</h3><p>Be the first to share a thought with your community.</p></div>
+        </section>
+
+        <aside class="right-column">
+          <section class="side-card profile-card" id="profile-summary"></section>
+          <section class="side-card people-card"><div class="side-card-heading"><div><span class="eyebrow">GOOD PEOPLE</span><h3>Find your people</h3></div><button id="see-all-people" class="round-arrow">↗</button></div><div id="suggestions" class="suggestions-list"><div class="muted">Meet the community after you sign up.</div></div></section>
+          <section class="quote-card"><span class="quote-mark">“</span><p>Somewhere, someone is having a day that your words could make better.</p><span class="quote-byline">A LITTLE REMINDER FROM ORBIT</span><div class="quote-decoration">✳</div></section>
+          <footer class="app-footer">Made for connection <span>✦</span><br><small>Orbit Social · A little more human.</small></footer>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <div class="modal-backdrop hidden" id="auth-modal">
+    <div class="auth-modal">
+      <button class="modal-close" id="close-modal" aria-label="Close">×</button>
+      <a class="brand modal-brand" href="#"><span class="brand-mark">o</span><span>orbit<span class="brand-dot">.</span></span></a>
+      <div class="eyebrow">YOUR PEOPLE ARE HERE</div><h2 id="auth-title">Welcome back.</h2><p class="auth-subtitle" id="auth-subtitle">Pick up right where you left off.</p>
+      <div class="auth-tabs"><button class="auth-tab active" data-auth-mode="login">Log in</button><button class="auth-tab" data-auth-mode="register">Create account</button></div>
+      <form id="auth-form">
+        <div class="form-field hidden" id="name-field"><label for="auth-name">Your name</label><input id="auth-name" autocomplete="name" placeholder="Alex Morgan"></div>
+        <div class="form-field"><label for="auth-identity" id="identity-label">Email or username</label><input id="auth-identity" autocomplete="username" placeholder="you@example.com" required></div>
+        <div class="form-field hidden" id="email-field"><label for="auth-email">Email address</label><input id="auth-email" type="email" autocomplete="email" placeholder="you@example.com"></div>
+        <div class="form-field hidden" id="username-field"><label for="auth-username">Choose a username</label><input id="auth-username" autocomplete="nickname" placeholder="alexmorgan"></div>
+        <div class="form-field"><label for="auth-password">Password</label><input id="auth-password" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters" required></div>
+        <div id="auth-error" class="form-error"></div><button class="primary-button auth-submit" type="submit">Let me in <span>↗</span></button>
+      </form>
+      <p class="auth-legal">By joining, you agree to be kind and keep it real.</p>
+    </div>
+  </div>
+  <div class="modal-backdrop hidden" id="edit-modal">
+    <div class="auth-modal edit-modal"><button class="modal-close" id="close-edit" aria-label="Close">×</button><div class="eyebrow">MAKE IT YOURS</div><h2>Edit your profile.</h2><form id="edit-form"><div class="form-field"><label for="edit-name">Display name</label><input id="edit-name" required minlength="2"></div><div class="form-field"><label for="edit-bio">Bio</label><textarea id="edit-bio" maxlength="180" rows="3" placeholder="A little about you..."></textarea></div><div class="form-field"><label for="edit-avatar">Avatar image URL</label><input id="edit-avatar" type="url" placeholder="https://..."></div><div id="edit-error" class="form-error"></div><button class="primary-button auth-submit" type="submit">Save changes <span>↗</span></button></form></div>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
